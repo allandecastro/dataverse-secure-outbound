@@ -15,9 +15,9 @@ permissions:
 
 jobs:
   export:
-    # Self-hosted Windows runner (no GitHub-hosted minutes). Windows is required for the
+    # GitHub-hosted Windows runner (free for a public repo). Windows is required for the
     # Power Platform tooling.
-    runs-on: self-hosted
+    runs-on: windows-latest
     # Binds the DEV POWER_PLATFORM_* secrets (DEV = the maker source environment, demo1).
     environment: DEV
 

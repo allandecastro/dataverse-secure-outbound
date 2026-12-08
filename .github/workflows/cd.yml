@@ -49,8 +49,9 @@ jobs:
 
   deploy:
     needs: setup
-    runs-on: self-hosted
-    # One self-hosted runner => the two targets run back-to-back, not truly in parallel.
+    # GitHub-hosted Windows runner (free for a public repo): .NET Framework 4.6.2, MSBuild and
+    # signtool need Windows. Each target gets its own runner, so SIT and DEMO2 run in parallel.
+    runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
