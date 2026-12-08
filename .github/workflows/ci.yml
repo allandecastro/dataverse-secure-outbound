@@ -3,7 +3,7 @@ name: CI - Build & Sign Plugin
 # Validation build on every push/PR to main (and on demand): restore -> MSBuild (strong-named)
 # -> pack .nupkg -> sign the package. No artifact upload (CI is validation only; the CD produces
 # its own signed package). Runs in the DEV environment so the env-scoped code-signing secret is
-# available, on a self-hosted Windows runner (.NET Framework 4.6.2 + MSBuild require Windows).
+# available, on a GitHub-hosted Windows runner (.NET Framework 4.6.2 + MSBuild require Windows).
 
 on:
   # Only build/sign when the PLUGIN actually changes. Solution-only syncs (the export-solution
@@ -23,8 +23,8 @@ on:
 
 jobs:
   build:
-    runs-on: self-hosted
-    # Public repo + self-hosted runner: never run untrusted fork-PR code on the runner.
+    runs-on: windows-latest
+    # Never run fork-PR code with the code-signing secrets (DEV environment).
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     # DEV holds the env-scoped CODE_SIGN_PFX_BASE64 / CODE_SIGN_PFX_PASSWORD secrets so the build
     # can Authenticode-sign the package.
